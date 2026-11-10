@@ -1,0 +1,165 @@
+- generic [ref=f17e2]:
+  - generic [ref=f17e3]:
+    - link "ND SOFT </>" [ref=f17e5] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f17e6]:
+        - generic [ref=f17e7]: ND
+        - generic [ref=f17e8]: SOFT
+        - generic [ref=f17e9]: </>
+    - generic [ref=f17e10]:
+      - text: 
+      - list [ref=f17e11]:
+        - listitem [ref=f17e12]:
+          - link "start" [ref=f17e13] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f17e14]:
+          - link "oferta" [ref=f17e15] [cursor=pointer]:
+            - /url: /offer
+        - listitem [ref=f17e16]:
+          - link "projekty" [ref=f17e17] [cursor=pointer]:
+            - /url: /projects
+        - listitem [ref=f17e18]:
+          - link "demo" [ref=f17e19] [cursor=pointer]:
+            - /url: /demo
+        - listitem [ref=f17e20]:
+          - link "kontakt" [ref=f17e21] [cursor=pointer]:
+            - /url: /contact
+    - generic "Wersja angielska — wkrótce" [ref=f17e22]: EN
+  - main [ref=f17e23]:
+    - generic [ref=f17e26]:
+      - generic [ref=f17e28]:
+        - generic [ref=f17e29]: NDSOFT Sp. z o.o.
+        - heading "Profesjonalne Rozwiązania Webowe dla Twojego Biznesu" [level=1] [ref=f17e31]
+        - heading "Tworzymy nowoczesne strony internetowe, aplikacje webowe, dashboardy, systemy dla firm" [level=3] [ref=f17e33]:
+          - text: Tworzymy nowoczesne
+          - generic [ref=f17e34]: strony internetowe, aplikacje webowe, dashboardy, systemy dla firm
+        - paragraph [ref=f17e39]: W ND specjalizujemy się w projektowaniu i wdrażaniu innowacyjnych stron internetowych, które pomagają firmom rozwijać się w cyfrowym świecie. Nasze projekty łączą nowoczesny design z najnowszymi technologiami, aby zapewnić najwyższą jakość i funkcjonalność.
+        - generic [ref=f17e40]:
+          - link "Zobacz demo" [ref=f17e41] [cursor=pointer]:
+            - /url: /demo
+          - link "Kontakt" [ref=f17e42] [cursor=pointer]:
+            - /url: /contact
+      - generic [ref=f17e43]:
+        - heading "Co oferujemy?" [level=3] [ref=f17e44]
+        - generic [ref=f17e45]:
+          - generic [ref=f17e46]:
+            - generic [ref=f17e47]: 
+            - generic [ref=f17e48]:
+              - heading "Szablony Stron Internetowych" [level=4] [ref=f17e49]
+              - paragraph [ref=f17e50]: Gotowe szablony stron internetowych, które można dostosować do indywidualnych potrzeb. To szybkie i ekonomiczne rozwiązanie dla firm, które chcą mieć profesjonalną stronę w krótkim czasie.
+          - generic [ref=f17e51]:
+            - generic [ref=f17e52]: 
+            - generic [ref=f17e53]:
+              - heading "Dedykowane Strony Internetowe" [level=4] [ref=f17e54]
+              - paragraph [ref=f17e55]: Indywidualne podejście do każdego projektu pozwala nam tworzyć unikalne, responsywne i intuicyjne strony, które skutecznie budują markę i angażują użytkowników.
+          - generic [ref=f17e56]:
+            - generic [ref=f17e57]: 
+            - generic [ref=f17e58]:
+              - heading "Aplikacje Webowe" [level=4] [ref=f17e59]
+              - paragraph [ref=f17e60]: Zaawansowane aplikacje internetowe dostosowane do potrzeb Twojej firmy. Automatyzacja procesów, integracje z zewnętrznymi systemami i elastyczne rozwiązania backendowe to nasza specjalność.
+          - generic [ref=f17e61]:
+            - generic [ref=f17e62]: 
+            - generic [ref=f17e63]:
+              - heading "Opieka i Wsparcie Techniczne" [level=4] [ref=f17e64]
+              - paragraph [ref=f17e65]: Nie zostawiamy naszych klientów bez opieki. Zapewniamy stały monitoring, aktualizacje oraz wsparcie techniczne, aby Twoja strona działała bez zarzutu.
+      - generic [ref=f17e68]:
+        - heading "Dlaczego Warto Nam Zaufać?" [level=2] [ref=f17e70]
+        - generic [ref=f17e71]:
+          - generic [ref=f17e72]:
+            - generic [ref=f17e73]: 
+            - generic [ref=f17e74]: Doświadczenie
+            - paragraph [ref=f17e75]: Lata pracy przy projektach dla różnych branż pozwoliły nam zdobyć szeroką wiedzę i umiejętności.
+          - generic [ref=f17e76]:
+            - generic [ref=f17e77]: 
+            - generic [ref=f17e78]: Indywidualne Podejście
+            - paragraph [ref=f17e79]: Każdy klient jest dla nas unikalny, dlatego dostosowujemy nasze rozwiązania do Twoich potrzeb.
+          - generic [ref=f17e80]:
+            - generic [ref=f17e81]: 
+            - generic [ref=f17e82]: Najwyższa Jakość
+            - paragraph [ref=f17e83]: Dbamy o estetykę, funkcjonalność i wydajność każdego projektu.
+          - generic [ref=f17e84]:
+            - generic [ref=f17e85]: 
+            - generic [ref=f17e86]: Nowoczesne Technologie
+            - paragraph [ref=f17e87]: Stosujemy sprawdzone narzędzia i trendy, aby dostarczać najlepsze rozwiązania.
+      - generic [ref=f17e88]:
+        - heading "Jak pracujemy" [level=3] [ref=f17e89]
+        - generic [ref=f17e90]:
+          - generic [ref=f17e91]:
+            - text: "1"
+            - generic [ref=f17e92]: 
+            - heading "Brief" [level=4] [ref=f17e93]
+            - paragraph [ref=f17e94]: Poznajemy Twój biznes, cele i odbiorców.
+          - generic [ref=f17e95]:
+            - text: "2"
+            - generic [ref=f17e96]: 
+            - heading "Projekt" [level=4] [ref=f17e97]
+            - paragraph [ref=f17e98]: Przygotowujemy koncepcję wizualną i zakres funkcjonalny.
+          - generic [ref=f17e99]:
+            - text: "3"
+            - generic [ref=f17e100]: 
+            - heading "Realizacja" [level=4] [ref=f17e101]
+            - paragraph [ref=f17e102]: Wdrażamy i testujemy rozwiązanie etapami.
+          - generic [ref=f17e103]:
+            - text: "4"
+            - generic [ref=f17e104]: 
+            - heading "Wsparcie" [level=4] [ref=f17e105]
+            - paragraph [ref=f17e106]: Zapewniamy monitoring, aktualizacje i pomoc po starcie.
+      - generic [ref=f17e109]:
+        - heading "Referencje klientów" [level=3] [ref=f17e110]
+        - generic [ref=f17e111]:
+          - generic [ref=f17e112]:
+            - generic [ref=f17e113]: 
+            - paragraph [ref=f17e114]: „Profesjonalne podejście, szybka realizacja i strona, która działa bezbłędnie. W końcu mamy nowoczesną witrynę, którą łatwo aktualizować.”
+            - generic [ref=f17e115]: Parafia Mokrzyska
+          - generic [ref=f17e116]:
+            - generic [ref=f17e117]: 
+            - paragraph [ref=f17e118]: „Strona jest czytelna, szybka i świetnie wygląda na telefonie. Ma pełna edycję kontentu.Dokładnie to, czego potrzebował klub sportowy.”
+            - generic [ref=f17e119]: Stowarzyszenie Olimpijczyk Proszówki
+          - generic [ref=f17e120]:
+            - generic [ref=f17e121]: 
+            - paragraph [ref=f17e122]: „Pełen profesjonalizm. Serwis jest przejrzysty, nowoczesny i idealnie dopasowany do branży transportowej.”
+            - generic [ref=f17e123]: Twoja Logistyka
+          - generic [ref=f17e124]:
+            - generic [ref=f17e125]: 
+            - paragraph [ref=f17e126]: „Rodzice są zachwyceni! Strona jest kolorowa, intuicyjna i bardzo łatwa w obsłudze. Idealna dla przedszkola.”
+            - generic [ref=f17e127]: Przedszkole Mokrzyska
+          - generic [ref=f17e128]:
+            - generic [ref=f17e129]: 
+            - paragraph [ref=f17e130]: „W końcu mamy stronę, która wygląda jak nowoczesne biuro rachunkowe. Przejrzystość i funkcjonalność na najwyższym poziomie.”
+            - generic [ref=f17e131]: Mawex
+          - generic [ref=f17e132]:
+            - generic [ref=f17e133]: 
+            - paragraph [ref=f17e134]: „Realizacja szybka, estetyczna i dopracowana. Strona działa świetnie i dobrze prezentuje ofertę firmy.”
+            - generic [ref=f17e135]: OMEGA Dulowski
+  - generic [ref=f17e137]:
+    - generic [ref=f17e138]:
+      - listitem [ref=f17e139] [cursor=pointer]:
+        - link "Kontakt" [ref=f17e140]:
+          - /url: /contact
+      - listitem [ref=f17e141] [cursor=pointer]:
+        - link "Demo" [ref=f17e142]:
+          - /url: /demo
+      - listitem [ref=f17e143] [cursor=pointer]:
+        - link "Rodo" [ref=f17e144]:
+          - /url: /rodo
+      - listitem [ref=f17e145] [cursor=pointer]:
+        - link "Cookie" [ref=f17e146]:
+          - /url: /cookie
+    - generic [ref=f17e147]:
+      - strong [ref=f17e149]: NDSOFT Sp. z o. o.
+      - generic [ref=f17e150]: "nip: 8692020677"
+      - generic [ref=f17e151]: "krs: 0001227953"
+      - generic [ref=f17e152]:
+        - generic [ref=f17e153]: 
+        - text: 795 727 977
+      - generic [ref=f17e154]:
+        - generic [ref=f17e155]: 
+        - link "info@nd-soft.pl" [ref=f17e156] [cursor=pointer]:
+          - /url: "mailto: info@nd-soft.pl"
+    - generic [ref=f17e157]:
+      - link "" [ref=f17e158] [cursor=pointer]:
+        - /url: https://github.com/MatrasTomek
+      - link "" [ref=f17e160] [cursor=pointer]:
+        - /url: https://www.instagram.com/nd_soft_/
+      - link "" [ref=f17e162] [cursor=pointer]:
+        - /url: https://www.facebook.com/1ndsoft
