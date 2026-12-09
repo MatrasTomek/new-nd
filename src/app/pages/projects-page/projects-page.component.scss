@@ -70,9 +70,12 @@
 			.item-pic {
 				img {
 					border-radius: calc(#{$ownRadius} - 2px);
+					width: 100%;
 					max-width: 100%;
 					height: auto;
 					display: block;
+					// tło widoczne, zanim zdjęcie dojdzie przy słabym łączu
+					background: $glassBg;
 				}
 
 				&__desktop {

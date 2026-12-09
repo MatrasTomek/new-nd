@@ -46,6 +46,35 @@ describe('ProjectsPageComponent', () => {
     expect(getComputedStyle(h3).fontFamily.toLowerCase()).not.toContain('fira');
   });
 
+  it('should load lightweight thumbnails, not full-size screenshots, in the project cards', () => {
+    const cards: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.project-items__item'));
+    cards.forEach((card, i) => {
+      const project = component.projects[i];
+      const mobile: HTMLImageElement = card.querySelector('img.item-pic__mobile')!;
+      const desktop: HTMLImageElement = card.querySelector('img.item-pic__desktop')!;
+      expect(mobile.getAttribute('src')).toBe(project.mobileThumb.src);
+      expect(desktop.getAttribute('src')).toBe(project.desktopThumb.src);
+      expect(desktop.getAttribute('src')).not.toBe(project.desktopPic);
+    });
+  });
+
+  it('should reserve space for card images with width and height so the page does not jump while they load', () => {
+    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.project-items__item img'));
+    expect(imgs.length).toBe(component.projects.length * 2);
+    imgs.forEach((img) => {
+      expect(Number(img.getAttribute('width'))).toBeGreaterThan(0);
+      expect(Number(img.getAttribute('height'))).toBeGreaterThan(0);
+    });
+  });
+
+  it('should show the full-size screenshots in the overview after a card is clicked', () => {
+    const project = component.projects[0];
+    component.selectItem(project);
+    fixture.detectChanges();
+    const desktop: HTMLImageElement = fixture.nativeElement.querySelector('.item-overview img.item-pic__desktop');
+    expect(desktop.getAttribute('src')).toBe(project.desktopPic);
+  });
+
   it('should position the item description against the device frame, not the whole item, so it cannot cover the live link below it', () => {
     const frame: HTMLElement = fixture.nativeElement.querySelector('.device-frame');
     expect(getComputedStyle(frame).position).toBe('relative');
