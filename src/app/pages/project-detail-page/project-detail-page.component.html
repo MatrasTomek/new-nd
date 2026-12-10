@@ -81,7 +81,7 @@
 				<p>{{ p.challenge }}</p>
 				<h2>Co zrobiliśmy</h2>
 				<ul>
-					@for (item of p.solution; track item) {
+					@for (item of p.solution; track $index) {
 						<li>{{ item }}</li>
 					}
 				</ul>
