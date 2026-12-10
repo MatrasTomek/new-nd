@@ -60,6 +60,7 @@ export class ProjectDetailPageComponent {
 	);
 
 	activeIndex = signal<number | null>(null);
+	openedBy = signal<HTMLElement | null>(null);
 	readonly srcsetFor = srcsetFor;
 
 	constructor() {
@@ -75,7 +76,8 @@ export class ProjectDetailPageComponent {
 		});
 	}
 
-	open(index: number): void {
+	open(index: number, opener: HTMLElement): void {
+		this.openedBy.set(opener);
 		this.activeIndex.set(index);
 	}
 }

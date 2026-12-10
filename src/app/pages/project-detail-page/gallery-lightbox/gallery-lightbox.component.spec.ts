@@ -20,11 +20,12 @@ const shots: ProjectShot[] = [
 @Component({
 	standalone: true,
 	imports: [GalleryLightboxComponent],
-	template: `<button id="thumb" type="button">m</button><app-gallery-lightbox [shots]="shots" [(index)]="index" />`,
+	template: `<button id="thumb" type="button">m</button><app-gallery-lightbox [shots]="shots" [(index)]="index" [openedBy]="openedBy()" />`,
 })
 class HostComponent {
 	shots = shots;
 	index = signal<number | null>(null);
+	openedBy = signal<HTMLElement | null>(null);
 }
 
 describe('GalleryLightboxComponent', () => {
@@ -104,6 +105,20 @@ describe('GalleryLightboxComponent', () => {
 		fixture.detectChanges();
 		expect(host.index()).toBe(1);
 		expect(dialog().contains(document.activeElement)).toBeTrue();
+	});
+
+	it('zwraca fokus na klikniętą miniaturę, która nigdy nie dostała fokusu', async () => {
+		const thumb = fixture.nativeElement.querySelector('#thumb') as HTMLElement;
+		(document.activeElement as HTMLElement | null)?.blur();
+		host.openedBy.set(thumb);
+		host.index.set(1);
+		fixture.detectChanges();
+		await fixture.whenStable();
+		fixture.detectChanges();
+		expect(document.activeElement).not.toBe(thumb);
+		click('Zamknij');
+		await fixture.whenStable();
+		expect(document.activeElement).toBe(thumb);
 	});
 
 	it('Escape zamyka i ustawia index na null', async () => {

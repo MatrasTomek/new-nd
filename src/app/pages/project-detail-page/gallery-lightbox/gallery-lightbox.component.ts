@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, effect, input, model, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, input, model, untracked, viewChild } from '@angular/core';
 import { ProjectShot } from '../../../models/project-item.model';
 import { projectImageLoader } from '../../projects-page/project-image.loader';
 
@@ -11,6 +11,8 @@ import { projectImageLoader } from '../../projects-page/project-image.loader';
 export class GalleryLightboxComponent {
 	shots = input.required<ProjectShot[]>();
 	index = model<number | null>(null);
+	/** Element, który otworzył podgląd (Safari nie fokusuje klikniętego przycisku). */
+	openedBy = input<HTMLElement | null>(null);
 
 	private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -39,10 +41,13 @@ export class GalleryLightboxComponent {
 			const open = this.shot() !== null;
 			const d = this.dialog().nativeElement;
 			if (open && !d.open) {
-				this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+				this.opener =
+					untracked(this.openedBy) ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
 				d.showModal();
+			} else if (!open && d.open) {
+				d.close();
+				this.restoreFocus();
 			}
-			else if (!open && d.open) d.close();
 		});
 	}
 
@@ -73,6 +78,10 @@ export class GalleryLightboxComponent {
 	/** Zdarzenie `close` dialogu (Escape lub close()) — jawnie wraca fokus na element, który otworzył podgląd. */
 	onClosed(): void {
 		this.index.set(null);
+		this.restoreFocus();
+	}
+
+	private restoreFocus(): void {
 		this.opener?.focus();
 		this.opener = null;
 	}

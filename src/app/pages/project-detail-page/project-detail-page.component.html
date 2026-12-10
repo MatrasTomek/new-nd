@@ -95,7 +95,7 @@
 					<ul>
 						@for (e of plainShots(); track e.shot.src) {
 							<li>
-								<button type="button" (click)="open(e.index)">
+								<button type="button" (click)="open(e.index, $any($event.currentTarget))">
 									<img
 										[ngSrc]="e.shot.src"
 										[ngSrcset]="srcsetFor(e.shot)"
@@ -117,7 +117,7 @@
 					<ul>
 						@for (e of cmsShots(); track e.shot.src) {
 							<li>
-								<button type="button" (click)="open(e.index)">
+								<button type="button" (click)="open(e.index, $any($event.currentTarget))">
 									<img
 										[ngSrc]="e.shot.src"
 										[ngSrcset]="srcsetFor(e.shot)"
@@ -150,6 +150,6 @@
 				<a class="project-detail__cta-link" routerLink="/contact">Porozmawiajmy</a>
 			</aside>
 		</article>
-		<app-gallery-lightbox [shots]="galleryShots()" [(index)]="activeIndex" />
+		<app-gallery-lightbox [shots]="galleryShots()" [(index)]="activeIndex" [openedBy]="openedBy()" />
 	</div>
 }
