@@ -1,4 +1,4 @@
-import { findProject, projectsItems, visibleProjects } from './project-content';
+import { projectsItems, visibleProjects } from './project-content';
 
 describe('project content', () => {
 	it('has 12 projects with unique url-safe slugs', () => {
@@ -44,11 +44,5 @@ describe('project content', () => {
 			expect(p.summary.length).withContext(p.slug).toBeGreaterThanOrEqual(120);
 			expect(p.summary.length).withContext(p.slug).toBeLessThanOrEqual(200);
 		});
-	});
-
-	it('finds only visible projects', () => {
-		expect(findProject('web-orders')).toBeUndefined();
-		expect(findProject('xyz')).toBeUndefined();
-		expect(findProject('mawex')?.name).toContain('MAWEX');
 	});
 });

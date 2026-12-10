@@ -119,6 +119,45 @@ describe('ProjectDetailPageComponent', () => {
 		expect(el.querySelector('.project-detail__prev')).not.toBeNull();
 	});
 
+	it('przywraca title i meta description po opuszczeniu strony projektu', async () => {
+		document.title = 'NDSOFT';
+		document.querySelector('meta[name="description"]')?.remove();
+		const harness = await setup();
+		await harness.navigateByUrl('/projects/mawex');
+		expect(document.title).toContain('MAWEX');
+		await harness.navigateByUrl('/projects');
+		expect(document.title).toBe('NDSOFT');
+		expect(document.querySelector('meta[name="description"]')).toBeNull();
+	});
+
+	it('przywraca poprzedni meta description, jeśli istniał', async () => {
+		document.title = 'NDSOFT';
+		const tag = document.createElement('meta');
+		tag.name = 'description';
+		tag.content = 'poprzedni opis';
+		document.head.appendChild(tag);
+		const harness = await setup();
+		await harness.navigateByUrl('/projects/mawex');
+		await harness.navigateByUrl('/projects');
+		expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('poprzedni opis');
+		document.querySelector('meta[name="description"]')?.remove();
+	});
+
+	it('nagłówek wiersza faktów to "Typ" dla produktu', async () => {
+		const product = visibleProjects.find((x) => x.group === 'product')!;
+		const harness = await setup();
+		await harness.navigateByUrl(`/projects/${product.slug}`);
+		const heads = Array.from(harness.routeNativeElement!.querySelectorAll('.project-detail__facts th')).map((t) =>
+			t.textContent!.trim(),
+		);
+		expect(heads[1]).toBe('Typ');
+	});
+
+	it('router ma bindToComponentInputs true', () => {
+		TestBed.configureTestingModule({ imports: [AppRoutingModule] });
+		expect(TestBed.inject(ROUTER_CONFIGURATION).bindToComponentInputs).toBe(true);
+	});
+
 	it('router ma scrollPositionRestoration enabled', () => {
 		TestBed.configureTestingModule({ imports: [AppRoutingModule] });
 		expect(TestBed.inject(ROUTER_CONFIGURATION).scrollPositionRestoration).toBe('enabled');

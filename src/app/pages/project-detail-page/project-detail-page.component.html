@@ -48,7 +48,7 @@
 						<td>{{ p.facts.client }}</td>
 					</tr>
 					<tr>
-						<th scope="row">Branża</th>
+						<th scope="row">{{ p.group === 'product' ? 'Typ' : 'Branża' }}</th>
 						<td>{{ p.label }}</td>
 					</tr>
 					@if (p.facts.scope) {

@@ -99,7 +99,7 @@ export const projectsItems: ProjectItem[] = [
 		label: 'Parafie',
 		summary: 'Serwis parafii z panelem do publikowania ogłoszeń, intencji z eksportem PDF i aktualności; transmisja Mszy ładuje się dopiero po zgodzie na cookies.',
 		challenge:
-			'Parafia co tydzień publikuje ogłoszenia i intencje mszalne, a wierni szukają też godzin kancelarii i informacji o sakramentach.',
+			'Parafia publikuje ogłoszenia i intencje mszalne, a wierni szukają też godzin kancelarii i informacji o sakramentach.',
 		solution: [
 			'Panel zarządzania ogłoszeniami, intencjami, aktualnościami i galerią',
 			'Ogłoszenia jako rozwijane sekcje, intencje w tabeli z przyciskiem otwierającym PDF',
@@ -339,7 +339,3 @@ export const projectsItems: ProjectItem[] = [
 ];
 
 export const visibleProjects: ProjectItem[] = projectsItems.filter((p) => !p.hidden);
-
-export function findProject(slug: string): ProjectItem | undefined {
-	return visibleProjects.find((p) => p.slug === slug);
-}

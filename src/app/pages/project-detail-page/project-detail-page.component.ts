@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, InjectionToken, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, InjectionToken, computed, effect, inject, input, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { ProjectItem, ProjectShot } from '../../models/project-item.model';
@@ -64,6 +64,16 @@ export class ProjectDetailPageComponent {
 	readonly srcsetFor = srcsetFor;
 
 	constructor() {
+		const originalTitle = this.title.getTitle();
+		const originalDescription = this.meta.getTag('name="description"')?.content ?? null;
+		inject(DestroyRef).onDestroy(() => {
+			this.title.setTitle(originalTitle);
+			if (originalDescription === null) {
+				this.meta.removeTag('name="description"');
+			} else {
+				this.meta.updateTag({ name: 'description', content: originalDescription });
+			}
+		});
 		effect(() => {
 			const p = this.project();
 			if (!p) {
