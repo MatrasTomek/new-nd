@@ -1,82 +1,63 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideRouter, RouterLink } from '@angular/router';
+import { visibleProjects } from 'src/assets/content/projects/project-content';
+import { ProjectCardComponent } from './project-card/project-card.component';
 import { ProjectsPageComponent } from './projects-page.component';
 
 describe('ProjectsPageComponent', () => {
-  let component: ProjectsPageComponent;
-  let fixture: ComponentFixture<ProjectsPageComponent>;
+	let component: ProjectsPageComponent;
+	let fixture: ComponentFixture<ProjectsPageComponent>;
+	let el: HTMLElement;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [ProjectsPageComponent]
-    });
-    fixture = TestBed.createComponent(ProjectsPageComponent);
-    component = fixture.componentInstance;
-    document.body.appendChild(fixture.nativeElement);
-    fixture.detectChanges();
-  });
+	beforeEach(() => {
+		TestBed.configureTestingModule({
+			declarations: [ProjectsPageComponent],
+			imports: [ProjectCardComponent, RouterLink],
+			providers: [provideRouter([])],
+		});
+		fixture = TestBed.createComponent(ProjectsPageComponent);
+		component = fixture.componentInstance;
+		el = fixture.nativeElement;
+		document.body.appendChild(el);
+		fixture.detectChanges();
+	});
 
-  afterEach(() => {
-    fixture.nativeElement.remove();
-  });
+	afterEach(() => el.remove());
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should render exactly one h1', () => {
+		expect(el.querySelectorAll('h1').length).toBe(1);
+	});
 
-  it('should wrap each project screenshot in a device frame', () => {
-    const frames = fixture.nativeElement.querySelectorAll('.project-items__item .device-frame');
-    expect(frames.length).toBe(component.projects.length);
-  });
+	it('should render two featured cards', () => {
+		expect(el.querySelectorAll('.projects__featured app-project-card').length).toBe(2);
+	});
 
-  it('should only show a live link for projects with a confirmed liveUrl', () => {
-    const liveLinks = fixture.nativeElement.querySelectorAll('.project-items__item .live-link');
-    const expectedCount = component.projects.filter((p) => !!p.liveUrl).length;
-    expect(liveLinks.length).toBe(expectedCount);
-    expect(expectedCount).toBeGreaterThan(0);
-  });
+	it('should render client and product sections as lists under h2 headings', () => {
+		const headings = Array.from(el.querySelectorAll('h2')).map((h) => h.textContent?.trim());
+		expect(headings).toContain('Realizacje dla klientów');
+		expect(headings).toContain('Produkty i aplikacje ND-Soft');
+		el.querySelectorAll('section.projects__group').forEach((s) => {
+			expect(s.querySelectorAll('ul > li app-project-card').length).toBeGreaterThan(0);
+		});
+	});
 
-  it('should not render a gradient text-fill page title', () => {
-    const h1: HTMLElement = fixture.nativeElement.querySelector('.project-page-wrapper__title h1');
-    expect(getComputedStyle(h1).webkitBackgroundClip).not.toBe('text');
-  });
+	it('should render every visible project exactly once', () => {
+		expect(el.querySelectorAll('app-project-card').length).toBe(visibleProjects.length);
+	});
 
-  it('should not use Fira as the subtitle font', () => {
-    const h3: HTMLElement = fixture.nativeElement.querySelector('.project-page-wrapper__sub-title h3');
-    expect(getComputedStyle(h3).fontFamily.toLowerCase()).not.toContain('fira');
-  });
+	it('should give priority only to the first featured card', () => {
+		const imgs = Array.from(el.querySelectorAll('app-project-card img'));
+		const prioritized = imgs.filter((i) => i.getAttribute('fetchpriority') === 'high');
+		expect(prioritized.length).toBe(1);
+		expect(el.querySelector('.projects__featured app-project-card img')).toBe(prioritized[0]);
+	});
 
-  it('should load lightweight thumbnails, not full-size screenshots, in the project cards', () => {
-    const cards: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.project-items__item'));
-    cards.forEach((card, i) => {
-      const project = component.projects[i];
-      const mobile: HTMLImageElement = card.querySelector('img.item-pic__mobile')!;
-      const desktop: HTMLImageElement = card.querySelector('img.item-pic__desktop')!;
-      expect(mobile.getAttribute('src')).toContain((project.mobile ?? project.cover).src);
-      expect(desktop.getAttribute('src')).toContain(project.cover.src);
-      expect(desktop.getAttribute('src')).toContain('-480.webp');
-    });
-  });
+	it('should not render the old item overview modal', () => {
+		expect(el.querySelector('.item-overview')).toBeNull();
+	});
 
-  it('should reserve space for card images with width and height so the page does not jump while they load', () => {
-    const imgs: HTMLImageElement[] = Array.from(fixture.nativeElement.querySelectorAll('.project-items__item img'));
-    expect(imgs.length).toBe(component.projects.length * 2);
-    imgs.forEach((img) => {
-      expect(Number(img.getAttribute('width'))).toBeGreaterThan(0);
-      expect(Number(img.getAttribute('height'))).toBeGreaterThan(0);
-    });
-  });
-
-  it('should show the full-size screenshots in the overview after a card is clicked', () => {
-    const project = component.projects[0];
-    component.selectItem(project);
-    fixture.detectChanges();
-    const desktop: HTMLImageElement = fixture.nativeElement.querySelector('.item-overview img.item-pic__desktop');
-    expect(desktop.getAttribute('src')).toContain(project.cover.src);
-  });
-
-  it('should position the item description against the device frame, not the whole item, so it cannot cover the live link below it', () => {
-    const frame: HTMLElement = fixture.nativeElement.querySelector('.device-frame');
-    expect(getComputedStyle(frame).position).toBe('relative');
-  });
+	it('should link the CTA to the contact page', () => {
+		const cta = el.querySelector('a[href="/contact"]');
+		expect(cta?.textContent).toContain('Porozmawiajmy');
+	});
 });
