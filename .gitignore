@@ -51,3 +51,8 @@ Thumbs.db
 # Superpowers brainstorming companion
 /.superpowers
 /docs/project-screens-input/
+
+# lokalne artefakty narzędzi i materiały z researchu (nie do repo)
+.playwright-mcp/
+docs/reports/
+docs/research_notes/
