@@ -18,7 +18,7 @@ export const projectsItems: ProjectItem[] = [
 		label: 'Edukacja',
 		summary: 'Serwis publicznego przedszkola z nawigacją na kolorowych kafelkach, paskiem dostępności i panelem, w którym placówka sama publikuje wpisy.',
 		challenge:
-			'Przedszkole publiczne potrzebowało strony dla rodziców, którą personel obsłuży samodzielnie, a która spełni wymogi dostępności cyfrowej.',
+			'Strona przedszkola publicznego musi być czytelna dla rodziców, możliwa do prowadzenia przez personel i zgodna z wymogami dostępności.',
 		solution: [
 			'Strona główna jako siatka 10 kolorowych kafli z ikonami zamiast klasycznego menu',
 			'Aktualności i relacje z życia grup publikowane z własnego panelu zarządzania',
@@ -59,7 +59,7 @@ export const projectsItems: ProjectItem[] = [
 		label: 'Sport',
 		summary: 'Ciemna strona klubu pływackiego z własnym CMS: trenerzy publikują aktualności, galerię i wyniki, a rodzice sprawdzają treningi i zapisują dzieci.',
 		challenge:
-			'Klub z licencjonowanymi zawodnikami potrzebował strony, którą trenerzy sami aktualizują po zawodach i obozach, bez zlecania każdej zmiany.',
+			'Klub sportowy ma stale nowe treści: wyniki, zdjęcia z zawodów i obozów, harmonogramy. Potrzebuje strony, którą da się aktualizować na bieżąco.',
 		solution: [
 			'Własny CMS: aktualności, galeria, obozy, wyniki zawodników i treningi',
 			'Tygodniowy harmonogram treningów dla trzech grup wiekowych',
@@ -68,7 +68,7 @@ export const projectsItems: ProjectItem[] = [
 			'Formularz zapisu dziecka do sekcji ze zgodą RODO',
 		],
 		result:
-			'Klub prowadzi serwis na bieżąco, a wyniki i aktualności z zawodów trafiają na stronę zaraz po ich zakończeniu. Całość utrzymana w barwach klubu.',
+			'Trenerzy sami publikują na stronie aktualności, galerię i wyniki zawodników. Całość utrzymana w barwach klubu.',
 		facts: {
 			client: 'Stowarzyszenie Olimpijczyk Proszówki',
 			tech: ['Angular', 'TypeScript', 'własny CMS'],
@@ -99,7 +99,7 @@ export const projectsItems: ProjectItem[] = [
 		label: 'Parafie',
 		summary: 'Serwis parafii z panelem do publikowania ogłoszeń, intencji z eksportem PDF i aktualności; transmisja Mszy ładuje się dopiero po zgodzie na cookies.',
 		challenge:
-			'Parafia chciała samodzielnie co tydzień publikować ogłoszenia i intencje mszalne oraz mieć czytelne informacje o kancelarii i sakramentach.',
+			'Parafia co tydzień publikuje ogłoszenia i intencje mszalne, a wierni szukają też godzin kancelarii i informacji o sakramentach.',
 		solution: [
 			'Panel zarządzania ogłoszeniami, intencjami, aktualnościami i galerią',
 			'Ogłoszenia jako rozwijane sekcje, intencje w tabeli z przyciskiem otwierającym PDF',
@@ -138,7 +138,7 @@ export const projectsItems: ProjectItem[] = [
 		featured: false,
 		label: 'Parafie',
 		summary: 'Strona parafii w React, z której korzystają na co dzień: cotygodniowe ogłoszenia i intencje, godziny Mszy, duszpasterze oraz regulamin cmentarza.',
-		challenge: 'Parafia potrzebowała jednego miejsca na ogłoszenia, intencje, godziny nabożeństw i informacje o cmentarzu, aktualizowanego co tydzień.',
+		challenge: 'Parafia potrzebuje jednego miejsca na ogłoszenia, intencje, godziny nabożeństw i informacje o cmentarzu, aktualizowanego co tydzień.',
 		solution: [
 			'Archiwum ogłoszeń niedzielnych z datą i podstroną szczegółów',
 			'Kafle z godzinami Mszy, kancelarią i intencjami',
@@ -149,7 +149,7 @@ export const projectsItems: ProjectItem[] = [
 		result: 'Serwis ma ponad 100 tys. odwiedzin, a ogłoszenia pojawiają się w nim regularnie, co tydzień.',
 		facts: {
 			client: 'Parafia pw. Najświętszego Serca Pana Jezusa w Mokrzyskach',
-			tech: ['React', 'JavaScript'],
+			tech: ['React'],
 		},
 		liveUrl: 'https://www.parafiamokrzyska.pl',
 		cover: shot('parafia-mokrzyska/home-desktop', 'desktop', 'Strona główna parafii w Mokrzyskach z witrażem i kafelkami'),
@@ -162,7 +162,7 @@ export const projectsItems: ProjectItem[] = [
 		featured: false,
 		label: 'Usługi dla firm',
 		summary: 'Strona firmy obsługującej przewoźników: oferta kilku działów, blog branżowy aktualizowany na bieżąco i wypożyczalnia samochodów z formularzem dostępności.',
-		challenge: 'Firma oferuje kilka różnych usług dla transportu i chciała pokazać je na jednej stronie oraz prowadzić blog branżowy bez udziału programisty.',
+		challenge: 'Firma oferuje kilka różnych usług dla transportu. Strona zbiera je w jednym miejscu i dodaje blog branżowy z wpisami dodawanymi z panelu.',
 		solution: [
 			'Oferta: czas pracy kierowców, prawo transportowe, księgowość, serwis tachografów',
 			'Blog branżowy z newsami i linkami do źródeł, wpisy dodawane z panelu',
@@ -173,7 +173,7 @@ export const projectsItems: ProjectItem[] = [
 		result: 'Blog jest prowadzony regularnie, a klienci mogą zapytać o wynajem pojazdu z poziomu strony.',
 		facts: {
 			client: 'MAWEX Sp. J., Brzesko',
-			tech: ['React', 'JavaScript'],
+			tech: ['React'],
 		},
 		liveUrl: 'https://mawex-biuro.pl',
 		cover: shot('mawex/home-desktop', 'desktop', 'Strona główna firmy MAWEX ze sliderem usług'),
@@ -190,7 +190,7 @@ export const projectsItems: ProjectItem[] = [
 		featured: false,
 		label: 'Logistyka',
 		summary: 'Dwujęzyczna strona operatora logistycznego: pięć linii usług z przypisanymi opiekunami, trzy lokalizacje na mapie i formularz kontaktowy.',
-		challenge: 'Operator logistyczny z kilkoma lokalizacjami potrzebował strony, która uporządkuje ofertę i skieruje zapytania do właściwych osób.',
+		challenge: 'Operator logistyczny z kilkoma lokalizacjami i usługami potrzebuje strony, która porządkuje ofertę i kieruje zapytania do właściwych osób.',
 		solution: [
 			'Wersja polska i angielska z przełącznikiem języka',
 			'Pięć usług: transport, logistyka magazynowa, skład celny, fracht morski, odprawy celne',
@@ -215,7 +215,7 @@ export const projectsItems: ProjectItem[] = [
 		featured: false,
 		label: 'Transport',
 		summary: 'Lekka strona firmy realizującej ekspresowe dostawy dla fabryk motoryzacyjnych: oferta, tabela floty, wersja angielska i formularz zapytania.',
-		challenge: 'Firma, dla której liczy się czas, potrzebowała szybkiej strony, która od pierwszego ekranu mówi, że wycenę transportu da się dostać w kilkadziesiąt minut.',
+		challenge: 'Dla firmy, w której liczy się czas, strona ma być szybka i od pierwszego ekranu mówić o wycenie w mniej niż 30 minut.',
 		solution: [
 			'Hasło „Kiedy linia staje, liczy się każda minuta” i pasek kluczowych liczb',
 			'Opis firmy i trzech rodzajów usług',
@@ -272,7 +272,7 @@ export const projectsItems: ProjectItem[] = [
 			'Sekcje: hero, o firmie, karuzela projektów z galerią, kontakt',
 			'Dane firmy podstawiane w nagłówku strony',
 		],
-		result: 'Klient widzi gotowy wygląd strony po kilku kliknięciach, a wdrożenie sprowadza się do podmiany treści.',
+		result: 'Klient może na żywo sprawdzić, jak strona będzie wyglądać w wybranych kolorach, kroju pisma i ze zdjęciami.',
 		facts: {
 			client: 'Produkt ND-Soft',
 			tech: ['Angular', 'PrimeNG', 'TypeScript'],
