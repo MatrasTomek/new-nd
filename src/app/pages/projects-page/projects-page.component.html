@@ -8,11 +8,12 @@
 			</p>
 		</header>
 
-		<div class="projects__featured">
+		<section class="projects__featured" aria-labelledby="projects-featured">
+			<h2 id="projects-featured" class="visually-hidden">Wyróżnione realizacje</h2>
 			@for (project of featured; track project.slug; let i = $index) {
 				<app-project-card [project]="project" [featured]="true" [priority]="i === 0" />
 			}
-		</div>
+		</section>
 
 		<section class="projects__group" aria-labelledby="projects-clients">
 			<h2 id="projects-clients">Realizacje dla klientów</h2>

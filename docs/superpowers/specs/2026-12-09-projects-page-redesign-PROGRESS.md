@@ -1,6 +1,6 @@
 # Przebudowa zakładki „Projekty” — stan prac (plan gotowy 2026-12-09)
 
-Etap: **plan zaakceptowany — realizacja wstrzymana do powrotu użytkownika (do wyboru: sposób wykonania)** (nic nie zostało zaimplementowane w kodzie aplikacji).
+Etap: **wdrożone na gałęzi `feature/projects-page-redesign`** (Zadania 1–8; wcześniej: plan zaakceptowany 2026-12-09).
 
 ## Cel (od użytkownika)
 - Odświeżyć zakładkę Projekty na bardziej profesjonalną (portfolio software house'u).
@@ -40,3 +40,16 @@ Etap: **plan zaakceptowany — realizacja wstrzymana do powrotu użytkownika (do
 - Wybrany układ A. Projekt zaakceptowany: `docs/superpowers/specs/2026-12-09-projects-page-redesign-design.md`.
 - Plan wdrożenia: `docs/superpowers/plans/2026-12-09-projects-page-redesign.md` (8 zadań).
 - Od użytkownika: zrzuty CMS, opisy/zrzuty Web-orders i Payment-App, rok/zakres/status (spec §12), naprawa kluczy PostAI.
+
+## Stan wdrożenia (2026-12-10)
+- Wdrożone na gałęzi `feature/projects-page-redesign`: lista + karty, podstrony `/projects/:slug`, lightbox galerii, obrazy WebP.
+- `ng test`: 188/188 PASS. `ng build`: bez błędów; tylko ostrzeżenia budżetów (initial bundle 806 kB > 500 kB — wcześniej istniejące; scss `project-detail-page` 3,02 kB > 2 kB).
+- Ręcznie (1440×900 i 390×844; `/projects`, `/projects/mawex`, `/projects/przedszkole-mokrzyska`, `/projects/postai`): brak poziomego przewijania, focus widoczny na kartach, lightbox z klawiatury (focus wraca na miniaturę), klik w kartę z dołu listy otwiera podstronę od góry, bezpośrednie wejście na `/projects/mawex` ładuje obrazy (bez 404), reduced motion bez animacji.
+- Lighthouse mobile `/projects` (build produkcyjny, lokalny serwer bez kompresji, mediana 3 przebiegów): Perf ~71 (cel ≥ 90 NIEOSIĄGNIĘTY; LCP ≈ 10,5 s — start CSR, bundle 807 kB), A11y 91 (cel 100 NIEOSIĄGNIĘTY — pozostałe błędy w stopce: `link-name` ikon social, `listitem`), CLS 0 (OK), SEO 82, Best Practices 100. Naprawiono `heading-order` na liście (ukryty h2 dla wyróżnionych).
+
+## Czeka na użytkownika
+- Web-orders i Payment-App: zrzuty + opisy → zdjąć `hidden`.
+- Rok / zakres / status każdego projektu (spec §12).
+- PostAI: `liveUrl` po przeniesieniu kluczy API za backend.
+- Ponowny zrzut okładki Przedszkola po zdjęciu świątecznych dekoracji.
+- Zrzuty CMS pozostałych projektów (`docs/project-screens-input/<slug>/cms-*.png` → `npm run screens:build`).
