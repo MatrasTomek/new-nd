@@ -5,7 +5,7 @@
 	"tabWidth": 4,
 	"semi": true,
 	"bracketSpacing": true,
-	"endOfLine": "crlf",
+	"endOfLine": "lf",
 	"overrides": [
 		{
 			"files": "{apps,libs}/**/*.html",
