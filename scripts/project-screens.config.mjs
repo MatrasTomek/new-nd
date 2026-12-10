@@ -6,7 +6,7 @@ export const shots = [
 	// --- Przedszkole w Mokrzyskach ---
 	{ slug: 'przedszkole-mokrzyska', name: 'home-desktop', url: 'https://przedszkolemokrzyska.pl/', kind: 'desktop', delayMs: 1500 },
 	{ slug: 'przedszkole-mokrzyska', name: 'home-mobile', url: 'https://przedszkolemokrzyska.pl/', kind: 'mobile', delayMs: 1500 },
-	{ slug: 'przedszkole-mokrzyska', name: 'aktualnosci-desktop', url: 'https://przedszkolemokrzyska.pl/aktualnosci', kind: 'desktop', delayMs: 1500 },
+	{ slug: 'przedszkole-mokrzyska', name: 'aktualnosci-desktop', url: 'https://przedszkolemokrzyska.pl/aktualnosci', kind: 'desktop', blur: ['article.card img'], delayMs: 1500 },
 
 	// --- Klub pływacki Olimpijczyk (wyniki z danymi dzieci pominięte) ---
 	{ slug: 'olimpijczyk-proszowki', name: 'home-desktop', url: 'https://www.olimpijczyk-proszowki.pl/', kind: 'desktop', hide: ['app-rodo-banner'], delayMs: 2000 },
