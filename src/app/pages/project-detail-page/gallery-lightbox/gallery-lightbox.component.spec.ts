@@ -1,12 +1,20 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProjectShot } from 'src/app/models/project-item.model';
+import { PROJECT_IMAGES } from 'src/assets/content/projects/project-images.generated';
 import { GalleryLightboxComponent } from './gallery-lightbox.component';
 
+const shot = (src: string, alt: string, kind: ProjectShot['kind'], caption?: string): ProjectShot => ({
+	src,
+	alt,
+	kind,
+	caption,
+	...PROJECT_IMAGES[src],
+});
 const shots: ProjectShot[] = [
-	{ src: 'x/a', alt: 'Alt A', kind: 'desktop', width: 100, height: 60, widths: [480, 1080, 2160] },
-	{ src: 'x/b', alt: 'Alt B', caption: 'Podpis B', kind: 'cms', width: 100, height: 60, widths: [480, 1440] },
-	{ src: 'x/c', alt: 'Alt C', kind: 'desktop', width: 100, height: 60, widths: [480] },
+	shot('mawex/home-desktop', 'Alt A', 'desktop'),
+	shot('mawex/cms-blog', 'Alt B', 'cms', 'Podpis B'),
+	shot('nd-soft/home-mobile', 'Alt C', 'mobile'),
 ];
 
 @Component({
@@ -24,6 +32,7 @@ describe('GalleryLightboxComponent', () => {
 	let host: HostComponent;
 	const dialog = () => fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
 	const img = () => dialog().querySelector('img') as HTMLImageElement;
+	const btn = (label: string) => dialog().querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement;
 	const click = (label: string) => {
 		(dialog().querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement).click();
 		fixture.detectChanges();
@@ -60,7 +69,7 @@ describe('GalleryLightboxComponent', () => {
 
 	it('używa największego wariantu obrazu', async () => {
 		await openAt(0);
-		expect(img().getAttribute('src')).toBe('/assets/images/projects/x/a-2160.webp');
+		expect(img().getAttribute('src')).toBe('/assets/images/projects/mawex/home-desktop-2160.webp');
 		expect(img().alt).toBe('Alt A');
 	});
 
@@ -72,14 +81,29 @@ describe('GalleryLightboxComponent', () => {
 		click('Następne zdjęcie');
 		fixture.detectChanges();
 		expect(host.index()).toBe(2);
-		expect(dialog().querySelector('button[aria-label="Następne zdjęcie"]')).toBeNull();
+		expect(btn('Następne zdjęcie').disabled).toBeTrue();
 		dialog().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
 		expect(host.index()).toBe(2);
 		dialog().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
 		expect(host.index()).toBe(1);
 		click('Poprzednie zdjęcie');
 		expect(host.index()).toBe(0);
-		expect(dialog().querySelector('button[aria-label="Poprzednie zdjęcie"]')).toBeNull();
+		expect(btn('Poprzednie zdjęcie').disabled).toBeTrue();
+	});
+
+	it('fokus zostaje w dialogu po dojściu przyciskiem do końca i strzałki nadal działają', async () => {
+		await openAt(0);
+		btn('Następne zdjęcie').focus();
+		click('Następne zdjęcie');
+		click('Następne zdjęcie');
+		expect(host.index()).toBe(2);
+		expect(btn('Następne zdjęcie').disabled).toBeTrue();
+		expect(dialog().contains(document.activeElement)).toBeTrue();
+		expect(document.activeElement).not.toBe(document.body);
+		document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+		fixture.detectChanges();
+		expect(host.index()).toBe(1);
+		expect(dialog().contains(document.activeElement)).toBeTrue();
 	});
 
 	it('Escape zamyka i ustawia index na null', async () => {

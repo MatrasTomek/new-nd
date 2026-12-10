@@ -14,6 +14,11 @@ export class GalleryLightboxComponent {
 
 	private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
+	private readonly closeBtn = viewChild.required<ElementRef<HTMLElement>>('closeBtn');
+	private readonly prevBtn = viewChild.required<ElementRef<HTMLElement>>('prevBtn');
+	private readonly nextBtn = viewChild.required<ElementRef<HTMLElement>>('nextBtn');
+	private opener: HTMLElement | null = null;
+
 	shot = computed(() => {
 		const i = this.index();
 		return i === null ? null : (this.shots()[i] ?? null);
@@ -33,7 +38,10 @@ export class GalleryLightboxComponent {
 		effect(() => {
 			const open = this.shot() !== null;
 			const d = this.dialog().nativeElement;
-			if (open && !d.open) d.showModal();
+			if (open && !d.open) {
+				this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+				d.showModal();
+			}
 			else if (!open && d.open) d.close();
 		});
 	}
@@ -42,7 +50,15 @@ export class GalleryLightboxComponent {
 		const i = this.index();
 		if (i === null) return;
 		const next = i + delta;
-		if (next >= 0 && next < this.shots().length) this.index.set(next);
+		if (next < 0 || next >= this.shots().length) return;
+		// Przycisk, który za chwilę zostanie wyłączony, nie może trzymać fokusu.
+		const atEnd = next === 0 || next === this.shots().length - 1;
+		const active = document.activeElement;
+		if (atEnd && (active === this.prevBtn().nativeElement || active === this.nextBtn().nativeElement)) {
+			const other = delta > 0 ? this.prevBtn() : this.nextBtn();
+			(this.shots().length > 1 ? other : this.closeBtn()).nativeElement.focus();
+		}
+		this.index.set(next);
 	}
 
 	onKeydown(event: KeyboardEvent): void {
@@ -52,5 +68,12 @@ export class GalleryLightboxComponent {
 
 	close(): void {
 		this.index.set(null);
+	}
+
+	/** Zdarzenie `close` dialogu (Escape lub close()) — jawnie wraca fokus na element, który otworzył podgląd. */
+	onClosed(): void {
+		this.index.set(null);
+		this.opener?.focus();
+		this.opener = null;
 	}
 }

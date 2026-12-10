@@ -1,4 +1,4 @@
-<dialog #dialog class="lightbox" [attr.aria-label]="label()" (keydown)="onKeydown($event)" (close)="close()">
+<dialog #dialog class="lightbox" [attr.aria-label]="label()" (keydown)="onKeydown($event)" (close)="onClosed()">
 	@if (shot(); as s) {
 		<figure class="lightbox__figure">
 			<img [src]="src()" [alt]="s.alt" />
@@ -7,11 +7,25 @@
 			}
 		</figure>
 	}
-	<button type="button" class="lightbox__btn lightbox__close" aria-label="Zamknij" (click)="close()">×</button>
-	@if (hasPrev()) {
-		<button type="button" class="lightbox__btn lightbox__prev" aria-label="Poprzednie zdjęcie" (click)="step(-1)">‹</button>
-	}
-	@if (hasNext()) {
-		<button type="button" class="lightbox__btn lightbox__next" aria-label="Następne zdjęcie" (click)="step(1)">›</button>
-	}
+	<button #closeBtn type="button" class="lightbox__btn lightbox__close" aria-label="Zamknij" (click)="close()">×</button>
+	<button
+		#prevBtn
+		type="button"
+		class="lightbox__btn lightbox__prev"
+		aria-label="Poprzednie zdjęcie"
+		[disabled]="!hasPrev()"
+		(click)="step(-1)"
+	>
+		‹
+	</button>
+	<button
+		#nextBtn
+		type="button"
+		class="lightbox__btn lightbox__next"
+		aria-label="Następne zdjęcie"
+		[disabled]="!hasNext()"
+		(click)="step(1)"
+	>
+		›
+	</button>
 </dialog>
