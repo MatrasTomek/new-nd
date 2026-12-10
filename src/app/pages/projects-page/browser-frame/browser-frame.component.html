@@ -1,0 +1,10 @@
+<div class="browser-frame" [class.browser-frame--mobile]="variant === 'mobile'">
+	@if (variant === 'desktop') {
+		<div class="browser-frame__bar" aria-hidden="true">
+			<span class="browser-frame__dot"></span>
+			<span class="browser-frame__dot"></span>
+			<span class="browser-frame__dot"></span>
+		</div>
+	}
+	<div class="browser-frame__content"><ng-content></ng-content></div>
+</div>

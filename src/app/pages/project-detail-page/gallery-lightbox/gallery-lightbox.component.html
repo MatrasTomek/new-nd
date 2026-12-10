@@ -1,0 +1,31 @@
+<dialog #dialog class="lightbox" [attr.aria-label]="label()" (keydown)="onKeydown($event)" (close)="onClosed()">
+	@if (shot(); as s) {
+		<figure class="lightbox__figure">
+			<img [src]="src()" [alt]="s.alt" />
+			@if (s.caption) {
+				<figcaption>{{ s.caption }}</figcaption>
+			}
+		</figure>
+	}
+	<button #closeBtn type="button" class="lightbox__btn lightbox__close" aria-label="Zamknij" (click)="close()">×</button>
+	<button
+		#prevBtn
+		type="button"
+		class="lightbox__btn lightbox__prev"
+		aria-label="Poprzednie zdjęcie"
+		[disabled]="!hasPrev()"
+		(click)="step(-1)"
+	>
+		‹
+	</button>
+	<button
+		#nextBtn
+		type="button"
+		class="lightbox__btn lightbox__next"
+		aria-label="Następne zdjęcie"
+		[disabled]="!hasNext()"
+		(click)="step(1)"
+	>
+		›
+	</button>
+</dialog>

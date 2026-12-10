@@ -1,0 +1,24 @@
+<article class="project-card" [class.project-card--featured]="featured()" appReveal appTilt [tiltMax]="3">
+	<app-browser-frame variant="desktop">
+		<img
+			[ngSrc]="project().cover.src"
+			[ngSrcset]="srcsetFor(project().cover)"
+			[width]="project().cover.width"
+			[height]="project().cover.height"
+			[alt]="project().cover.alt"
+			[priority]="priority()"
+			[sizes]="featured() ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw'"
+			class="project-card__image"
+		/>
+	</app-browser-frame>
+	<div class="project-card__body">
+		<p class="project-card__label">{{ project().label }}</p>
+		<h3 class="project-card__title">
+			<a class="project-card__link" [routerLink]="['/projects', project().slug]">{{ project().name }}</a>
+		</h3>
+		<p class="project-card__summary">{{ project().summary }}</p>
+		@if (project().year) {
+			<p class="project-card__year">{{ project().year }}</p>
+		}
+	</div>
+</article>

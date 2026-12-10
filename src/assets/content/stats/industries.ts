@@ -1,5 +1,5 @@
 export interface IndustryProject {
-	/** Odpowiada `ProjectItem.name` w project-content.ts */
+	/** Realizacje klientów: `ProjectItem.slug` z project-content.ts */
 	id: string;
 	label: string;
 }
@@ -13,23 +13,23 @@ export const industries: IndustryGroup[] = [
 	{
 		name: 'Edukacja i sport',
 		projects: [
-			{ id: 'Olimpijczyk', label: 'Stowarzyszenie Olimpijczyk Proszówki' },
-			{ id: 'Kinder', label: 'Przedszkole Mokrzyska' },
+			{ id: 'olimpijczyk-proszowki', label: 'Stowarzyszenie Olimpijczyk Proszówki' },
+			{ id: 'przedszkole-mokrzyska', label: 'Przedszkole Mokrzyska' },
 			{ id: 'Zawody', label: 'Zawody sportowe' },
 		],
 	},
 	{
 		name: 'Usługi dla firm',
 		projects: [
-			{ id: 'Mawex', label: 'Mawex — biuro rachunkowe' },
+			{ id: 'mawex', label: 'Mawex — biuro rachunkowe' },
 			{ id: 'Marbud', label: 'Marbud' },
 		],
 	},
 	{
 		name: 'Logistyka i transport',
 		projects: [
-			{ id: 'Tlog', label: 'Twoja Logistyka' },
-			{ id: 'Omega', label: 'OMEGA Dulowski' },
+			{ id: 'twoja-logistyka', label: 'Twoja Logistyka' },
+			{ id: 'omega-dulowski', label: 'OMEGA Dulowski' },
 			{ id: 'TransLog', label: 'Transport i logistyka' },
 			{ id: 'MexemTrans', label: 'Mexem' },
 			{ id: 'MekTrans', label: 'MekTrans' },
@@ -39,8 +39,8 @@ export const industries: IndustryGroup[] = [
 	{
 		name: 'Organizacje i parafie',
 		projects: [
-			{ id: 'Parish', label: 'Parafia Mokrzyska' },
-			{ id: 'Parish2', label: 'Parafia Ryglice' },
+			{ id: 'parafia-mokrzyska', label: 'Parafia Mokrzyska' },
+			{ id: 'parafia-ryglice', label: 'Parafia Ryglice' },
 		],
 	},
 	{

@@ -1,0 +1,129 @@
+@if (project(); as p) {
+	<div class="page-wrapper">
+		<article class="project-detail">
+			<a class="project-detail__back" routerLink="/projects">← Wszystkie realizacje</a>
+
+			<header class="project-detail__header">
+				<h1>{{ p.name }}</h1>
+				<p class="project-detail__label">{{ p.label }}</p>
+				@if (p.liveUrl) {
+					<a class="project-detail__live" [href]="p.liveUrl" target="_blank" rel="noopener">
+						Zobacz stronę ↗<span class="visually-hidden"> (otwiera się w nowej karcie)</span>
+					</a>
+				}
+			</header>
+
+			<div class="project-detail__hero">
+				<app-browser-frame variant="desktop" class="project-detail__desktop">
+					<img
+						[ngSrc]="p.cover.src"
+						[ngSrcset]="srcsetFor(p.cover)"
+						[width]="p.cover.width"
+						[height]="p.cover.height"
+						[alt]="p.cover.alt"
+						sizes="(min-width: 992px) 65vw, 100vw"
+						priority
+					/>
+				</app-browser-frame>
+				@if (p.mobile; as m) {
+					<div class="project-detail__mobile">
+						<app-browser-frame variant="mobile">
+							<img
+								[ngSrc]="m.src"
+								[ngSrcset]="srcsetFor(m)"
+								[width]="m.width"
+								[height]="m.height"
+								[alt]="m.alt"
+								sizes="(min-width: 992px) 20vw, 60vw"
+							/>
+						</app-browser-frame>
+					</div>
+				}
+			</div>
+
+			<table class="project-detail__facts">
+				<tbody>
+					<tr>
+						<th scope="row">Klient</th>
+						<td>{{ p.facts.client }}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{ p.group === 'product' ? 'Typ' : 'Branża' }}</th>
+						<td>{{ p.label }}</td>
+					</tr>
+					@if (p.facts.scope) {
+						<tr>
+							<th scope="row">Zakres</th>
+							<td>{{ p.facts.scope }}</td>
+						</tr>
+					}
+					@if (p.year) {
+						<tr>
+							<th scope="row">Rok</th>
+							<td>{{ p.year }}</td>
+						</tr>
+					}
+					<tr>
+						<th scope="row">Technologie</th>
+						<td>{{ p.facts.tech.join(', ') }}</td>
+					</tr>
+					@if (p.facts.status) {
+						<tr>
+							<th scope="row">Status</th>
+							<td>{{ p.facts.status }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+
+			<section class="project-detail__text">
+				<h2>Wyzwanie</h2>
+				<p>{{ p.challenge }}</p>
+				<h2>Co zrobiliśmy</h2>
+				<ul>
+					@for (item of p.solution; track $index) {
+						<li>{{ item }}</li>
+					}
+				</ul>
+				<h2>Efekt</h2>
+				<p>{{ p.result }}</p>
+			</section>
+
+			@if (plainShots().length) {
+				<app-shot-grid
+					class="project-detail__gallery"
+					heading="Galeria"
+					headingId="pd-gallery"
+					[shots]="plainShots()"
+					(picked)="open($event.index, $event.opener)"
+				/>
+			}
+
+			@if (cmsShots().length) {
+				<app-shot-grid
+					class="project-detail__cms"
+					heading="Panel zarządzania"
+					headingId="pd-cms"
+					[shots]="cmsShots()"
+					[captions]="true"
+					(picked)="open($event.index, $event.opener)"
+				/>
+			}
+
+			<nav class="project-detail__pager" aria-label="Pozostałe realizacje">
+				@if (prev(); as pr) {
+					<a class="project-detail__prev" [routerLink]="['/projects', pr.slug]">← {{ pr.name }}</a>
+				}
+				@if (next(); as nx) {
+					<a class="project-detail__next" [routerLink]="['/projects', nx.slug]">{{ nx.name }} →</a>
+				}
+			</nav>
+
+			<aside class="project-detail__cta">
+				<p>Masz podobny projekt?</p>
+				<a class="project-detail__cta-link" routerLink="/contact">Porozmawiajmy</a>
+			</aside>
+		</article>
+		<app-gallery-lightbox [shots]="galleryShots()" [(index)]="activeIndex" [openedBy]="openedBy()" />
+	</div>
+}

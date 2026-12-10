@@ -1,0 +1,20 @@
+<h2 [id]="headingId()">{{ heading() }}</h2>
+<ul>
+	@for (e of shots(); track e.shot.src) {
+		<li>
+			<button type="button" (click)="picked.emit({ index: e.index, opener: $any($event.currentTarget) })">
+				<img
+					[ngSrc]="e.shot.src"
+					[ngSrcset]="srcsetFor(e.shot)"
+					[width]="e.shot.width"
+					[height]="e.shot.height"
+					[alt]="e.shot.alt"
+					sizes="(min-width: 768px) 33vw, 100vw"
+				/>
+			</button>
+			@if (captions() && e.shot.caption) {
+				<p>{{ e.shot.caption }}</p>
+			}
+		</li>
+	}
+</ul>

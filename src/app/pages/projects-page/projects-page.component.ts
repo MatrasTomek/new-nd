@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import { ProjectItem } from 'src/app/models/project-item.model';
-import { projectsItems } from 'src/assets/content/projects/project-content';
+import { visibleProjects } from 'src/assets/content/projects/project-content';
 
 @Component({
 	selector: 'app-projects-page',
@@ -10,10 +9,7 @@ import { projectsItems } from 'src/assets/content/projects/project-content';
 	standalone: false,
 })
 export class ProjectsPageComponent {
-	projects: ProjectItem[] = projectsItems;
-	public itemSelected$ = new BehaviorSubject<ProjectItem | null>(null);
-
-	selectItem(item: ProjectItem) {
-		this.itemSelected$.next(item);
-	}
+	readonly featured: ProjectItem[] = visibleProjects.filter((p) => p.featured);
+	readonly clients: ProjectItem[] = visibleProjects.filter((p) => p.group === 'client' && !p.featured);
+	readonly products: ProjectItem[] = visibleProjects.filter((p) => p.group === 'product' && !p.featured);
 }

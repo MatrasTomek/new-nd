@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 import { NavBarComponent } from './nav-bar.component';
 
@@ -67,5 +67,22 @@ describe('NavBarComponent', () => {
     component.toggleMenu();
     fixture.detectChanges();
     expect(burger.getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+describe('NavBarComponent on project detail route', () => {
+  it('keeps the "projekty" link active on /projects/:slug', async () => {
+    TestBed.configureTestingModule({
+      imports: [CommonModule, RouterModule.forRoot([{ path: 'projects/:slug', children: [] }])],
+      declarations: [NavBarComponent],
+    });
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(NavBarComponent);
+    await router.navigateByUrl('/projects/mawex');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const link = (Array.from(fixture.nativeElement.querySelectorAll('a')) as HTMLElement[]).find((a) => a.textContent?.trim() === 'projekty')!;
+    expect(link.classList).toContain('router-link-active');
   });
 });
