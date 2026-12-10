@@ -5,8 +5,8 @@ import { ND_CHART_PALETTE } from '../../../app/shared/charts/nd-dark.theme';
 describe('industries', () => {
 	const assigned = industries.flatMap((group) => group.projects.map((p) => p.id));
 
-	it('assigns every portfolio project to an industry', () => {
-		projectsItems.forEach((project) => expect(assigned).toContain(project.name));
+	it('assigns every client project to an industry', () => {
+		projectsItems.filter((p) => p.group === 'client').forEach((p) => expect(assigned).toContain(p.slug));
 	});
 
 	it('lists each project only once', () => {

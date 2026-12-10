@@ -52,9 +52,9 @@ describe('ProjectsPageComponent', () => {
       const project = component.projects[i];
       const mobile: HTMLImageElement = card.querySelector('img.item-pic__mobile')!;
       const desktop: HTMLImageElement = card.querySelector('img.item-pic__desktop')!;
-      expect(mobile.getAttribute('src')).toBe(project.mobileThumb.src);
-      expect(desktop.getAttribute('src')).toBe(project.desktopThumb.src);
-      expect(desktop.getAttribute('src')).not.toBe(project.desktopPic);
+      expect(mobile.getAttribute('src')).toContain((project.mobile ?? project.cover).src);
+      expect(desktop.getAttribute('src')).toContain(project.cover.src);
+      expect(desktop.getAttribute('src')).toContain('-480.webp');
     });
   });
 
@@ -72,7 +72,7 @@ describe('ProjectsPageComponent', () => {
     component.selectItem(project);
     fixture.detectChanges();
     const desktop: HTMLImageElement = fixture.nativeElement.querySelector('.item-overview img.item-pic__desktop');
-    expect(desktop.getAttribute('src')).toBe(project.desktopPic);
+    expect(desktop.getAttribute('src')).toContain(project.cover.src);
   });
 
   it('should position the item description against the device frame, not the whole item, so it cannot cover the live link below it', () => {
