@@ -90,50 +90,24 @@
 			</section>
 
 			@if (plainShots().length) {
-				<section class="project-detail__gallery" aria-labelledby="pd-gallery">
-					<h2 id="pd-gallery">Galeria</h2>
-					<ul>
-						@for (e of plainShots(); track e.shot.src) {
-							<li>
-								<button type="button" (click)="open(e.index, $any($event.currentTarget))">
-									<img
-										[ngSrc]="e.shot.src"
-										[ngSrcset]="srcsetFor(e.shot)"
-										[width]="e.shot.width"
-										[height]="e.shot.height"
-										[alt]="e.shot.alt"
-										sizes="(min-width: 768px) 33vw, 100vw"
-									/>
-								</button>
-							</li>
-						}
-					</ul>
-				</section>
+				<app-shot-grid
+					class="project-detail__gallery"
+					heading="Galeria"
+					headingId="pd-gallery"
+					[shots]="plainShots()"
+					(picked)="open($event.index, $event.opener)"
+				/>
 			}
 
 			@if (cmsShots().length) {
-				<section class="project-detail__cms" aria-labelledby="pd-cms">
-					<h2 id="pd-cms">Panel zarządzania</h2>
-					<ul>
-						@for (e of cmsShots(); track e.shot.src) {
-							<li>
-								<button type="button" (click)="open(e.index, $any($event.currentTarget))">
-									<img
-										[ngSrc]="e.shot.src"
-										[ngSrcset]="srcsetFor(e.shot)"
-										[width]="e.shot.width"
-										[height]="e.shot.height"
-										[alt]="e.shot.alt"
-										sizes="(min-width: 768px) 33vw, 100vw"
-									/>
-								</button>
-								@if (e.shot.caption) {
-									<p>{{ e.shot.caption }}</p>
-								}
-							</li>
-						}
-					</ul>
-				</section>
+				<app-shot-grid
+					class="project-detail__cms"
+					heading="Panel zarządzania"
+					headingId="pd-cms"
+					[shots]="cmsShots()"
+					[captions]="true"
+					(picked)="open($event.index, $event.opener)"
+				/>
 			}
 
 			<nav class="project-detail__pager" aria-label="Pozostałe realizacje">

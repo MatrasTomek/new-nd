@@ -1,0 +1,54 @@
+@use '../../../../assets/styles/variables' as *;
+
+:host {
+	display: block;
+}
+
+h2 {
+	font-size: $s-fz;
+	font-weight: 700;
+	margin-bottom: 1rem;
+}
+
+ul {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: $ownRadius;
+	overflow: hidden;
+	background: none;
+	cursor: zoom-in;
+
+	&:focus-visible {
+		outline: 2px solid $textOnDark;
+		outline-offset: 2px;
+	}
+}
+
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+p {
+	margin-top: 0.5rem;
+	color: $textOnDarkMuted;
+	font-size: $xxs-fz;
+}
+
+@media screen and (min-width: 768px) {
+	ul {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

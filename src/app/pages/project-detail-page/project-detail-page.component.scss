@@ -11,18 +11,33 @@
 		color: $textOnDark;
 	}
 
+	> * {
+		margin-bottom: 2rem;
+	}
+
+	h1,
+	h2 {
+		font-weight: 700;
+	}
+
+	h1 {
+		font-size: $m-fz;
+	}
+
+	h2 {
+		font-size: $s-fz;
+		margin: 0 0 1rem;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
 	&__back {
 		display: inline-block;
 		margin-bottom: 1.5rem;
-	}
-
-	&__header {
-		margin-bottom: 2rem;
-
-		h1 {
-			font-weight: 700;
-			font-size: $m-fz;
-		}
 	}
 
 	&__label {
@@ -30,7 +45,8 @@
 		margin: 0.5rem 0 1rem;
 	}
 
-	&__live {
+	&__live,
+	&__cta-link {
 		display: inline-block;
 		padding: 0.5rem 1.25rem;
 		border-radius: $ownRadius;
@@ -44,18 +60,15 @@
 		}
 	}
 
+	&__cta-link {
+		padding: 0.75rem 2rem;
+	}
+
 	&__hero {
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
 		align-items: end;
-		margin-bottom: 2rem;
-
-		img {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
 	}
 
 	&__mobile {
@@ -65,7 +78,6 @@
 
 	&__facts {
 		width: 100%;
-		margin-bottom: 2rem;
 		border-collapse: collapse;
 
 		th,
@@ -84,11 +96,8 @@
 
 	&__text {
 		max-width: 60rem;
-		margin-bottom: 2rem;
 
 		h2 {
-			font-size: $s-fz;
-			font-weight: 700;
 			margin: 1.5rem 0 0.5rem;
 		}
 
@@ -101,59 +110,10 @@
 		}
 	}
 
-	&__gallery,
-	&__cms {
-		margin-bottom: 2rem;
-
-		h2 {
-			font-size: $s-fz;
-			font-weight: 700;
-			margin-bottom: 1rem;
-		}
-
-		ul {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 1rem;
-			list-style: none;
-			margin: 0;
-			padding: 0;
-		}
-
-		button {
-			display: block;
-			width: 100%;
-			padding: 0;
-			border: 0;
-			border-radius: $ownRadius;
-			overflow: hidden;
-			background: none;
-			cursor: zoom-in;
-
-			&:focus-visible {
-				outline: 2px solid $textOnDark;
-				outline-offset: 2px;
-			}
-		}
-
-		img {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
-
-		p {
-			margin-top: 0.5rem;
-			color: $textOnDarkMuted;
-			font-size: $xxs-fz;
-		}
-	}
-
 	&__pager {
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-bottom: 2rem;
 	}
 
 	&__next {
@@ -161,6 +121,7 @@
 	}
 
 	&__cta {
+		margin-bottom: 0;
 		text-align: center;
 
 		p {
@@ -169,29 +130,8 @@
 		}
 	}
 
-	&__cta-link {
-		display: inline-block;
-		padding: 0.75rem 2rem;
-		border-radius: $ownRadius;
-		background: $accentGradient;
-		font-weight: 700;
-		text-decoration: none;
-
-		&:hover,
-		&:focus-visible {
-			filter: brightness(1.1);
-		}
-	}
-
-	@media screen and (min-width: 768px) {
-		&__gallery ul,
-		&__cms ul {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-
 	@media screen and (min-width: 992px) {
-		&__header h1 {
+		h1 {
 			font-size: $x-fz;
 		}
 
