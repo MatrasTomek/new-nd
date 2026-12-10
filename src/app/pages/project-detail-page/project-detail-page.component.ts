@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ProjectItem, ProjectShot } from '../../models/project-item.model';
 import { visibleProjects } from '../../../assets/content/projects/project-content';
 import { BrowserFrameComponent } from '../projects-page/browser-frame/browser-frame.component';
+import { GalleryLightboxComponent } from './gallery-lightbox/gallery-lightbox.component';
 import { PROJECT_IMAGE_LOADER_PROVIDER, srcsetFor } from '../projects-page/project-image.loader';
 
 export const PROJECTS_SOURCE = new InjectionToken<ProjectItem[]>('PROJECTS_SOURCE', {
@@ -20,7 +21,7 @@ export interface IndexedShot {
 @Component({
 	selector: 'app-project-detail-page',
 	standalone: true,
-	imports: [NgOptimizedImage, RouterLink, BrowserFrameComponent],
+	imports: [NgOptimizedImage, RouterLink, BrowserFrameComponent, GalleryLightboxComponent],
 	providers: [PROJECT_IMAGE_LOADER_PROVIDER],
 	templateUrl: './project-detail-page.component.html',
 	styleUrl: './project-detail-page.component.scss',
