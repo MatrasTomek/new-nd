@@ -47,6 +47,21 @@ Etap: **wdrożone na gałęzi `feature/projects-page-redesign`** (Zadania 1–8;
 - Ręcznie (1440×900 i 390×844; `/projects`, `/projects/mawex`, `/projects/przedszkole-mokrzyska`, `/projects/postai`): brak poziomego przewijania, focus widoczny na kartach, lightbox z klawiatury (focus wraca na miniaturę), klik w kartę z dołu listy otwiera podstronę od góry, bezpośrednie wejście na `/projects/mawex` ładuje obrazy (bez 404), reduced motion bez animacji.
 - Lighthouse mobile `/projects` (build produkcyjny, lokalny serwer bez kompresji, mediana 3 przebiegów): Perf ~71 (cel ≥ 90 NIEOSIĄGNIĘTY; LCP ≈ 10,5 s — start CSR, bundle 807 kB), A11y 91 (cel 100 NIEOSIĄGNIĘTY — pozostałe błędy w stopce: `link-name` ikon social, `listitem`), CLS 0 (OK), SEO 82, Best Practices 100. Naprawiono `heading-order` na liście (ukryty h2 dla wyróżnionych).
 
+### Lighthouse: main vs gałąź (końcowy przegląd)
+Mobile, `/projects`, build produkcyjny serwowany lokalnie bez kompresji, 3 przebiegi każdy (`main` = 73f5eda w osobnym worktree, usuniętym po pomiarze).
+
+| | main (73f5eda) | gałąź (po poprawkach) |
+|---|---|---|
+| Performance (3 przebiegi) | 71 / 73 / 73 | 72 / 71 / 71 |
+| Accessibility | 88 | 91 |
+| LCP | 9,2 s | 10,5 s |
+| CLS | 0 | 0 |
+| TBT | 150-230 ms | 200-240 ms |
+| Obrazy /projects (transfer) | 0 B (5 żądań, wszystkie 404) | 322 kB (8 obrazów, 200) |
+| Całkowity transfer strony | 1,43 MB | 1,77 MB |
+
+OGRANICZENIE: stare obrazy `src/assets/images/project-page/` były git-ignorowane i zostały usunięte z dysku w Task 8 (nie ma ich w historii), więc build `main` renderuje listę z 404 na obrazach. Dlatego LCP, bajty i całkowity transfer `main` NIE są wiarygodną bazą (bez obrazów jest „lżej"). Porównywalne są tylko CLS (0 = 0), Accessibility (88 -> 91) i Performance (praktycznie bez zmian, ~71-73, ograniczone startem CSR i bundlem). Wniosek o regresji LCP względem prawdziwego `main` nie jest możliwy bez odtworzenia starych obrazów.
+
 ## Czeka na użytkownika
 - Web-orders i Payment-App: zrzuty + opisy → zdjąć `hidden`.
 - Rok / zakres / status każdego projektu (spec §12).
