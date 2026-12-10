@@ -21,6 +21,11 @@ const routes: Routes = [
 		component: ProjectsPageComponent,
 	},
 	{
+		path: 'projects/:slug',
+		loadComponent: () =>
+			import('./pages/project-detail-page/project-detail-page.component').then((m) => m.ProjectDetailPageComponent),
+	},
+	{
 		path: 'demo',
 		loadComponent: () => import('./pages/demo-page/demo-page.component').then((m) => m.DemoPageComponent),
 	},
@@ -39,7 +44,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-	imports: [RouterModule.forRoot(routes)],
+	imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled', bindToComponentInputs: true })],
 	exports: [RouterModule],
 })
 export class AppRoutingModule {}
