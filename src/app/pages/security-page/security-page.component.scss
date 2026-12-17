@@ -59,16 +59,21 @@
 	gap: 0.75rem;
 }
 
+.security-btn,
+.security-chips li {
+	border: 1px solid $glassBorder;
+	border-radius: 999px;
+}
+
 .security-btn {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
 	padding: 0.6rem 1.5rem;
-	border: 1px solid $glassBorder;
-	border-radius: 999px;
 	background: none;
 	color: $textOnDark;
 	font: 700 1rem $headingFont;
+	text-decoration: none;
 	cursor: pointer;
 
 	&--primary {
@@ -114,8 +119,6 @@
 .security-chips {
 	li {
 		padding: 0.4rem 1rem;
-		border: 1px solid $glassBorder;
-		border-radius: 999px;
 		font-family: $codeAccentFont;
 		color: $textOnDark;
 	}
