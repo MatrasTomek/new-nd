@@ -69,6 +69,14 @@ describe('StartPageComponent', () => {
 		expect(card?.textContent).toContain('Dowiedz się więcej');
 	});
 
+	it('hides the decorative arrow on the security card from screen readers', () => {
+		const more = el().querySelector<HTMLElement>('a.offer__item .offer__more')!;
+		const hidden = more.querySelector('[aria-hidden="true"]');
+		expect(hidden?.textContent?.trim()).toBe('→');
+		hidden?.remove();
+		expect(more.textContent).not.toContain('→');
+	});
+
 	it('should render trust section as icon cards without background photos', () => {
 		expect(el().querySelectorAll('.trust-image').length).toBe(0);
 		expect(el().querySelectorAll('.start-page-wrapper__trust .trust__item').length).toBe(4);
