@@ -90,6 +90,12 @@ describe('SecurityPageComponent', () => {
 		expect(document.activeElement).toBe(target);
 	});
 
+	it('keeps the services heading clear of the 100 px fixed nav when scrolled to', async () => {
+		const el = await open();
+		const margin = parseFloat(getComputedStyle(el.querySelector('#uslugi')!).scrollMarginTop);
+		expect(margin).toBeGreaterThanOrEqual(100);
+	});
+
 	it('scrolls smoothly when motion is allowed', async () => {
 		const el = await open(false);
 		const target = el.querySelector<HTMLElement>('#uslugi')!;
