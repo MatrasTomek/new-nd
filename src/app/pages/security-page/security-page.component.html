@@ -1,0 +1,72 @@
+<div class="page-wrapper">
+	<div class="security-page">
+		<header class="security-hero">
+			<app-particle-field></app-particle-field>
+			<div class="security-hero__content">
+				<span class="security-eyebrow">Cyberbezpieczeństwo</span>
+				<h1>Bezpieczne strony i aplikacje — od kodu po ludzi</h1>
+				<p class="security-lead">
+					Budujemy systemy webowe, więc wiemy, gdzie najczęściej pękają. Sprawdzimy Twoją stronę, serwer i procedury, wskażemy
+					realne ryzyka i pomożemy je usunąć — bez straszenia i bez żargonu.
+				</p>
+				<div class="security-actions">
+					<a class="security-btn security-btn--primary" routerLink="/contact">Bezpłatna rozmowa</a>
+					<button type="button" class="security-btn" (click)="scrollToServices()">Zobacz usługi</button>
+				</div>
+			</div>
+		</header>
+
+		<section class="security-section security-audience">
+			<h2>Dla kogo?</h2>
+			<ul class="security-grid">
+				@for (tile of audience; track tile.title; let i = $index) {
+					<li class="security-audience__item security-card" appReveal [revealDelay]="i * 80">
+						<i [class]="tile.icon" aria-hidden="true"></i>
+						<h3>{{ tile.title }}</h3>
+						<p>{{ tile.text }}</p>
+					</li>
+				}
+			</ul>
+		</section>
+
+		<section class="security-section" id="uslugi" tabindex="-1" #servicesSection>
+			<h2>Usługi</h2>
+			<p class="security-intro">Zaczynamy od tego, co dla Ciebie najważniejsze. Każdą usługę można zamówić osobno.</p>
+			<app-security-services></app-security-services>
+		</section>
+
+		<section class="security-section">
+			<h2>Jak pracujemy</h2>
+			<app-security-steps></app-security-steps>
+		</section>
+
+		<section class="security-section">
+			<h2>Na czym się opieramy</h2>
+			<p class="security-intro">Korzystamy z uznanych norm i metod, a nie z intuicji.</p>
+			<ul class="security-chips">
+				@for (item of frameworks; track item) {
+					<li>{{ item }}</li>
+				}
+			</ul>
+		</section>
+
+		<section class="security-section">
+			<h2>Sprawdź się w 5 pytań</h2>
+			<p class="security-intro">
+				Szybki test dla właściciela lub osoby odpowiedzialnej za IT. Odpowiedzi zostają w Twojej przeglądarce — nic nie wysyłamy.
+			</p>
+			<app-security-quiz></app-security-quiz>
+		</section>
+
+		<section class="security-section security-faq">
+			<h2>Najczęstsze pytania</h2>
+			<app-security-faq></app-security-faq>
+		</section>
+
+		<section class="security-section security-cta">
+			<h2>Nie czekaj na incydent</h2>
+			<p>Umów bezpłatną rozmowę. Powiesz nam, co Cię niepokoi, a my zaproponujemy pierwszy krok.</p>
+			<a class="security-btn security-btn--primary" routerLink="/contact">Umów rozmowę</a>
+		</section>
+	</div>
+</div>

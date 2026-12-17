@@ -1,0 +1,18 @@
+<ul class="security-grid">
+	@for (service of services; track service.id; let i = $index) {
+		<li class="security-service" appReveal appTilt [tiltMax]="4" [revealDelay]="(i % 3) * 80">
+			<i [class]="service.icon" aria-hidden="true"></i>
+			<h3>{{ service.title }}</h3>
+			<p>{{ service.text }}</p>
+			<p class="security-service__label">Co dostajesz:</p>
+			<ul class="security-service__deliverables">
+				@for (item of service.deliverables; track item) {
+					<li>{{ item }}</li>
+				}
+			</ul>
+			@if (service.footnote) {
+				<p class="security-service__footnote">{{ service.footnote }}</p>
+			}
+		</li>
+	}
+</ul>

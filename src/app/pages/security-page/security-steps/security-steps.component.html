@@ -1,0 +1,10 @@
+<ol class="security-steps">
+	@for (step of steps; track step.label; let i = $index) {
+		<li class="security-steps__item" appReveal [revealDelay]="i * 120">
+			<span class="security-steps__index" aria-hidden="true">{{ i + 1 }}</span>
+			<i [class]="step.icon" aria-hidden="true"></i>
+			<h3>{{ step.label }}</h3>
+			<p>{{ step.description }}</p>
+		</li>
+	}
+</ol>

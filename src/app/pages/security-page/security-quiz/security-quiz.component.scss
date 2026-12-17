@@ -1,0 +1,120 @@
+@use '../../../../assets/styles/variables' as *;
+@use '../../../../assets/styles/mixins' as *;
+
+:host {
+	display: block;
+}
+
+.quiz__question {
+	@include glass-panel;
+	padding: 1rem 1.25rem;
+	margin: 0 0 1rem;
+
+	legend {
+		float: left;
+		width: 100%;
+		margin-bottom: 0.75rem;
+		color: $textOnDark;
+	}
+}
+
+.quiz__index {
+	font-family: $codeAccentFont;
+	color: $hightLightColor;
+}
+
+.quiz__options {
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.quiz__option {
+	position: relative;
+
+	input {
+		position: absolute;
+		opacity: 0;
+	}
+
+	span {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0.5rem 1.1rem;
+		border: 1px solid $glassBorder;
+		border-radius: 999px;
+		color: $textOnDarkMuted;
+		cursor: pointer;
+	}
+
+	input:checked + span {
+		background: $accentGradient;
+		border-color: transparent;
+		color: $darkBg;
+		font-weight: 700;
+	}
+
+	input:focus-visible + span {
+		outline: 2px solid $textOnDark;
+		outline-offset: 2px;
+	}
+}
+
+.quiz-reset,
+.quiz-result__cta {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.5rem 1.4rem;
+	border-radius: 999px;
+	font-family: $headingFont;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.quiz-reset {
+	background: none;
+	border: 1px solid $glassBorder;
+	color: $textOnDark;
+	cursor: pointer;
+}
+
+.quiz-result {
+	margin-top: 1.5rem;
+	color: $textOnDarkMuted;
+
+	&__score {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		font-family: $headingFont;
+
+		strong {
+			font-size: $l-fz;
+			color: $textOnDark;
+		}
+	}
+
+	&__label {
+		color: $hightLightColor;
+		font-weight: 700;
+	}
+
+	&__tips li {
+		margin: 0.5rem 0;
+	}
+
+	&__service {
+		display: block;
+		font-size: 0.9em;
+		color: $textOnDark;
+	}
+
+	&__cta {
+		margin-top: 1rem;
+		background: $accentGradient;
+		color: $darkBg;
+	}
+}

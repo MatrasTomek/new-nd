@@ -54,6 +54,15 @@ describe('NavBarComponent', () => {
     expect(rect.bottom).toBeLessThanOrEqual(0);
   });
 
+  it('should link the security page between "oferta" and "projekty"', () => {
+    const links = Array.from(fixture.nativeElement.querySelectorAll('.menu-wrapper-items a')) as HTMLAnchorElement[];
+    const labels = links.map((a) => a.textContent?.trim());
+    const index = labels.indexOf('bezpieczeństwo');
+    expect(index).toBe(labels.indexOf('oferta') + 1);
+    expect(labels[index + 1]).toBe('projekty');
+    expect(links[index].getAttribute('href')).toBe('/security');
+  });
+
   it('should expose the mobile menu toggle as an accessible, adequately sized button', () => {
     const burger: HTMLElement = fixture.nativeElement.querySelector('.menu-wrapper-burger');
     expect(burger.tagName).toBe('BUTTON');

@@ -1,0 +1,6 @@
+@for (item of faq; track item.question) {
+	<details>
+		<summary>{{ item.question }}</summary>
+		<p>{{ item.answer }}</p>
+	</details>
+}
