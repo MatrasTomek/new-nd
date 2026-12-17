@@ -54,6 +54,16 @@ describe('NavBarComponent', () => {
     expect(rect.bottom).toBeLessThanOrEqual(0);
   });
 
+  it('is exactly the shared nav height (100px) plus its 1px border, so scroll offsets line up', () => {
+    const navEl: HTMLElement = fixture.nativeElement.querySelector('.nav-bar-wrapper');
+    expect(navEl.getBoundingClientRect().height).toBeCloseTo(101, 0);
+  });
+
+  it('makes the whole nav height of the logo a tap target', () => {
+    const logoLink: HTMLElement = fixture.nativeElement.querySelector('.nav-bar-wrapper__logo a');
+    expect(logoLink.getBoundingClientRect().height).toBeCloseTo(100, 0);
+  });
+
   it('should link the security page between "oferta" and "projekty"', () => {
     const links = Array.from(fixture.nativeElement.querySelectorAll('.menu-wrapper-items a')) as HTMLAnchorElement[];
     const labels = links.map((a) => a.textContent?.trim());

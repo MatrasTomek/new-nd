@@ -49,6 +49,8 @@ describe('security content', () => {
 
 	it('has the page title and description from the spec', () => {
 		expect(securityMeta.title).toBe('Cyberbezpieczeństwo | ND-Soft');
-		expect(securityMeta.description).toMatch(/^Audyty bezpieczeństwa stron i aplikacji/);
+		expect(securityMeta.description).toBe(
+			'Audyty bezpieczeństwa stron i aplikacji, zabezpieczenie serwerów i chmury, analiza ryzyka, przygotowanie do NIS2 i reagowanie na incydenty dla małych i średnich firm oraz instytucji.',
+		);
 	});
 });

@@ -83,8 +83,15 @@ describe('SecurityQuizComponent', () => {
 		expect(el().querySelector('.quiz-reset')).toBeTruthy();
 	});
 
-	it('announces the result in a polite live region', () => {
-		expect(el().querySelector('[aria-live="polite"]')).toBeTruthy();
+	it('announces the result in a polite live region that exists before the first answer', () => {
+		const region = el().querySelector<HTMLElement>('[aria-live="polite"]');
+		expect(region).toBeTruthy();
+		expect(region!.textContent?.trim()).toBe('');
+
+		answerAll([2, 1, 0, 2, 1]);
+
+		expect(el().querySelector('[aria-live="polite"]')).toBe(region);
+		expect(region!.textContent).toContain('6 / 10');
 	});
 
 	it('links the result CTA to the contact page', () => {
