@@ -185,7 +185,7 @@ Score 0–10, bands:
 Result view: score `X / 10`, label, text, list of tips for answers < 2 (each naming the related service),
 CTA `Porozmawiajmy o wyniku` → `/contact`.
 
-### 6.8 FAQ (H2) — native `<details>`/`<summary>`
+### 6.8 FAQ (H2 `Najczęstsze pytania`) — native `<details>`/`<summary>`
 1. `Czy test bezpieczeństwa może zepsuć moją stronę?` — `Ryzyko jest niewielkie, bo zakres i godziny testów uzgadniamy wcześniej. Testy, które mogłyby obciążyć system, wykonujemy tylko za zgodą, najlepiej na kopii środowiska.`
 2. `Czy potrzebna jest pisemna zgoda?` — `Tak, zawsze. Test bez zgody właściciela systemu jest niezgodny z prawem. Przed rozpoczęciem podpisujemy zakres prac i upoważnienie.`
 3. `Czy NIS2 dotyczy mojej firmy?` — `Zależy od branży i wielkości organizacji. Pomożemy wstępnie to ocenić, a w razie wątpliwości prawnych zalecamy konsultację z prawnikiem.`
