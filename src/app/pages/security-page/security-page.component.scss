@@ -16,7 +16,7 @@
 	}
 
 	h1 {
-		font-size: $m-fz;
+		font-size: clamp(#{$m-fz}, 1rem + 2.5vw, #{$x-fz});
 	}
 
 	ul {
@@ -86,10 +86,6 @@
 .security-section {
 	margin-top: 3.5rem;
 	scroll-margin-top: calc(#{$navComponentHeight} + 1rem);
-}
-
-.security-intro {
-	margin-bottom: 1.5rem;
 }
 
 .security-grid {
