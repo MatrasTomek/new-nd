@@ -53,12 +53,20 @@ describe('StartPageComponent', () => {
 	it('should render offer cards without stock videos, revealed and tilted', () => {
 		expect(el().querySelectorAll('.start-page-wrapper__offer video').length).toBe(0);
 		const items = el().querySelectorAll('.start-page-wrapper__offer .offer__item');
-		expect(items.length).toBe(4);
+		expect(items.length).toBe(5);
 		items.forEach((item) => {
 			expect(item.classList).toContain('reveal');
 			expect(item.classList).toContain('tilt');
 		});
-		expect(el().querySelectorAll('.start-page-wrapper__offer .offer__item .pi').length).toBe(4);
+		expect(el().querySelectorAll('.start-page-wrapper__offer .offer__item .pi').length).toBe(5);
+	});
+
+	it('links the security offer card to the security page', () => {
+		const card = el().querySelector<HTMLAnchorElement>('a.offer__item');
+		expect(card?.getAttribute('href')).toBe('/security');
+		expect(card?.querySelector('h4')?.textContent).toContain('Cyberbezpieczeństwo');
+		expect(card?.querySelector('.pi-lock')).toBeTruthy();
+		expect(card?.textContent).toContain('Dowiedz się więcej');
 	});
 
 	it('should render trust section as icon cards without background photos', () => {
