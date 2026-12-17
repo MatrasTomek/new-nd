@@ -49,7 +49,31 @@ Implemented, verified and reviewed. Not merged.
     - the nav link group is now centred between logo and EN on wide screens (worth a look at 1920 px);
     - two weak assertions (aria-live presence only; meta description prefix only).
 
+## Follow-up: deferred minors (branch `fix/security-page-minors`)
+
+All five deferred minors were addressed after PR #6 was merged:
+
+- **Hero h1** now scales with `clamp($m-fz, 1rem + 2.5vw, $x-fz)` (28 px on phones, 36.8 px on desktop); a fluid
+  value instead of a media query keeps the page stylesheet under the 2 kB budget.
+- **Decorative glyphs.** The `✓` uses CSS alt text (`content: '✓' / ''`) after a plain `content: '✓'` fallback for
+  browsers without alt-text support (Safari < 17.4, Firefox < 128 still announce it, as before). The start-card `→`
+  is wrapped in `aria-hidden="true"`. Verified in the accessibility tree.
+- **Nav at 1920 px** checked in the browser: links centred, logo left, EN right — no change needed.
+- **Weak assertions.** The quiz test now proves the live region exists and is empty before the first answer and that
+  the same element carries the result; the meta description is compared to the exact spec text.
+- **Nav height.** Root cause of the 105 px nav: the logo's spans (mixed font sizes, `line-height: 100px`,
+  baseline-aligned) made the logo 104 px tall. The logo container is now fixed at `$navComponentHeight` and the logo is
+  centred, so the nav is exactly 101 px (100 + 1 px border); the open mobile menu also uses the token. Tests pin the
+  nav height and the scroll margin (≥ 101 px).
+- `.security-intro` spacing moved to PrimeFlex `mb-4` (same 1.5rem) to stay under the style budget; the class stays as
+  a semantic hook. Note: `mb-4` is `!important`.
+
+Independent review (Opus): 0 critical, 0 important, 4 minor. Fixed: the logo link had shrunk to a ~25 px tap target
+(now the full 100 px band, with a test); the nav-height test uses `toBeCloseTo` so it survives non-1 device pixel
+ratios; the mobile menu `top` uses the token. Left as is: `.security-intro` having no styles of its own.
+
+The nav-bar stylesheet was already over the 2 kB budget on main (490 B over); it is now 499 B over.
+
 ## Open for the owner
 
 - Copy review of all texts (spec §6), especially the NIS2 wording and the "no legal advice" footnote.
-- The deferred minors above.
