@@ -26,7 +26,8 @@ const routes: Routes = [
 	},
 	{
 		path: 'projects/:slug',
-		loadComponent: () => import('./pages/project-detail-page/project-detail-page.component').then((m) => m.ProjectDetailPageComponent),
+		loadComponent: () =>
+			import('./pages/project-detail-page/project-detail-page.component').then((m) => m.ProjectDetailPageComponent),
 	},
 	{
 		path: 'demo',
