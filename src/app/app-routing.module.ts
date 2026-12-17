@@ -17,13 +17,16 @@ const routes: Routes = [
 		component: OfferPageComponent,
 	},
 	{
+		path: 'security',
+		loadComponent: () => import('./pages/security-page/security-page.component').then((m) => m.SecurityPageComponent),
+	},
+	{
 		path: 'projects',
 		component: ProjectsPageComponent,
 	},
 	{
 		path: 'projects/:slug',
-		loadComponent: () =>
-			import('./pages/project-detail-page/project-detail-page.component').then((m) => m.ProjectDetailPageComponent),
+		loadComponent: () => import('./pages/project-detail-page/project-detail-page.component').then((m) => m.ProjectDetailPageComponent),
 	},
 	{
 		path: 'demo',

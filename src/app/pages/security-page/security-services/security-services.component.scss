@@ -1,0 +1,65 @@
+@use '../../../../assets/styles/variables' as *;
+@use '../../../../assets/styles/mixins' as *;
+@use 'sass:map';
+
+.security-grid {
+	display: grid;
+	gap: 1.25rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+
+	@media (min-width: map.get($break-points, medium)) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@media (min-width: map.get($break-points, x-large)) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.security-service {
+	@include glass-panel;
+	padding: 1.5rem;
+
+	> .pi {
+		font-size: 1.75rem;
+		color: $hightLightColor;
+		margin-bottom: 0.75rem;
+	}
+
+	h3 {
+		font-family: $headingFont;
+		color: $textOnDark;
+	}
+
+	&__label {
+		margin: 1rem 0 0.25rem;
+		color: $textOnDark;
+		font-weight: 700;
+	}
+
+	&__deliverables {
+		list-style: none;
+		padding: 0;
+
+		li {
+			position: relative;
+			padding-left: 1.25rem;
+			margin: 0.35rem 0;
+
+			&::before {
+				content: '✓';
+				position: absolute;
+				left: 0;
+				color: $hightLightColor;
+			}
+		}
+	}
+
+	&__footnote {
+		margin-top: 0.75rem;
+		font-size: 0.85em;
+		font-style: italic;
+	}
+}
