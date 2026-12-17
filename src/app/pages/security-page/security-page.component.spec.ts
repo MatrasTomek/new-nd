@@ -12,7 +12,7 @@ class HomeStubComponent {}
 
 describe('SecurityPageComponent', () => {
 	let restoreIo: () => void;
-	let harness: RouterTestingHarness;
+	let harness: RouterTestingHarness | undefined;
 	let originalTitle: string;
 
 	async function open(reducedMotion = true): Promise<HTMLElement> {
@@ -43,7 +43,11 @@ describe('SecurityPageComponent', () => {
 	});
 
 	afterEach(() => {
+		// Destroy first: the page restores the previous title/description on destroy,
+		// which must happen before the cleanup below or the tag leaks into other specs.
+		harness?.fixture.destroy();
 		harness?.fixture.nativeElement.remove();
+		harness = undefined;
 		document.querySelector('meta[name="description"]')?.remove();
 		document.title = originalTitle;
 		restoreIo();
@@ -107,7 +111,7 @@ describe('SecurityPageComponent', () => {
 
 	it('restores the previous title and description after navigating away', async () => {
 		await open();
-		await harness.navigateByUrl('/');
+		await harness!.navigateByUrl('/');
 		expect(document.title).toBe('Poprzedni tytuł');
 		expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Poprzedni opis');
 	});
